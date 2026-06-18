@@ -1,0 +1,97 @@
+/* ── Design tokens ───────────────────────────────────────────────
+   Refined, restrained, Apple-adjacent. One accent, semantic severity
+   colors kept calm (not neon), generous neutrals. */
+:root {
+  --bg: #f6f6f8;
+  --panel: #ffffff;
+  --panel-2: #fbfbfd;
+  --panel-3: #ececed;
+  --text: #1d1d1f;
+  --text-muted: #5f5f66;
+  --text-faint: #8a8a90;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --accent: #0a66d6;
+  --accent-soft: rgba(10, 102, 214, 0.08);
+  --track: rgba(0, 0, 0, 0.06);
+
+  /* Severity — calm, legible, semantic */
+  --sev-critical-fg: #c4093b;
+  --sev-critical-bg: #fdf0f3;
+  --sev-critical-border: #f6cdd8;
+  --sev-high-fg: #a85a05;
+  --sev-high-bg: #fdf4e9;
+  --sev-high-border: #f3ddbb;
+  --sev-medium-fg: #876b00;
+  --sev-medium-bg: #fdf9e7;
+  --sev-medium-border: #efe3ad;
+  --sev-low-fg: #1565c0;
+  --sev-low-bg: #eef4fc;
+  --sev-low-border: #cfe0f4;
+  --sev-clear-fg: #1d7a4d;
+  --sev-clear-bg: #eef7f1;
+  --sev-clear-border: #c7e6d4;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.07);
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

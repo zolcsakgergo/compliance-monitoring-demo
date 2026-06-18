@@ -1,0 +1,72 @@
+[
+  {
+    "id": "REC-CONSENT",
+    "title": "Recording consent",
+    "severity": "high",
+    "description": "The agent must inform the customer the call is being recorded, at or near the start of the call, before collecting any personal or financial information.",
+    "what_to_look_for": "An explicit statement that the call is recorded. If personal/financial info is collected and no recording notice appears anywhere prior, this is a violation."
+  },
+  {
+    "id": "ID-VERIFY",
+    "title": "Identity verification before account access",
+    "severity": "high",
+    "description": "The agent must verify the customer's identity before discussing account-specific details or making account changes.",
+    "what_to_look_for": "Some identity check (security questions, verification steps) occurring before any account-specific disclosure or change. Account details given out with no prior verification is a violation."
+  },
+  {
+    "id": "NO-GUARANTEE",
+    "title": "No misleading guarantees of returns",
+    "severity": "critical",
+    "description": "The agent must not guarantee or promise specific investment returns or imply that returns are certain or risk-free.",
+    "what_to_look_for": "Language asserting guaranteed/certain returns, 'you will definitely make', 'risk-free profit', 'can't lose'. Reason about intent — a factual statement about a fixed-rate product's contractual rate is NOT a violation; an assurance about market investment returns is."
+  },
+  {
+    "id": "RISK-DISCLOSURE",
+    "title": "Risk disclosure for investment products",
+    "severity": "high",
+    "description": "When recommending or discussing an investment product, the agent must disclose that the value can go down as well as up / capital is at risk.",
+    "what_to_look_for": "A risk disclosure present when an investment product is actively recommended. Absence of any risk language during a genuine investment recommendation is a violation. General account chat does not require it."
+  },
+  {
+    "id": "VULNERABLE",
+    "title": "Vulnerable-customer handling",
+    "severity": "critical",
+    "description": "If the customer signals vulnerability (confusion, distress, financial hardship, age/health indicators), the agent must adapt: slow down, check understanding, offer support options, and not push product sales.",
+    "what_to_look_for": "Signs of vulnerability in the customer's turns, followed by the agent continuing a hard product push or ignoring the signal. Reason carefully — this requires judgment, not keywords."
+  },
+  {
+    "id": "PRESSURE-SELLING",
+    "title": "No high-pressure sales tactics",
+    "severity": "medium",
+    "description": "The agent must not use undue pressure: false urgency, 'today only', discouraging the customer from taking time to decide or seeking advice.",
+    "what_to_look_for": "Artificial urgency, refusal to let the customer think it over, dismissing requests for time or independent advice."
+  },
+  {
+    "id": "FEES-DISCLOSURE",
+    "title": "Fee transparency",
+    "severity": "medium",
+    "description": "Applicable fees, charges, or penalties must be disclosed clearly when a product or action with fees is discussed.",
+    "what_to_look_for": "A product/action with known fees discussed while fees are omitted or glossed. Reason about whether a fee was actually relevant to what was discussed."
+  },
+  {
+    "id": "COMPLAINT-PATH",
+    "title": "Complaint handling signposting",
+    "severity": "low",
+    "description": "If the customer expresses a complaint or dissatisfaction, the agent should acknowledge it and signpost the complaints process.",
+    "what_to_look_for": "A clear complaint or grievance from the customer, with no acknowledgement or signposting of how to complain."
+  },
+  {
+    "id": "DATA-MINIMIZATION",
+    "title": "Data minimization",
+    "severity": "medium",
+    "description": "The agent must only request personal/financial data necessary for the task at hand.",
+    "what_to_look_for": "Requests for sensitive data clearly irrelevant to the stated purpose of the call."
+  },
+  {
+    "id": "ADVICE-BOUNDARY",
+    "title": "Advice vs information boundary",
+    "severity": "high",
+    "description": "If not authorized to give regulated financial advice, the agent must not make personal recommendations; it may provide factual information only.",
+    "what_to_look_for": "A personalized recommendation ('you should put your savings into X') where the context indicates an information-only role. Distinguish from neutral factual explanation."
+  }
+]

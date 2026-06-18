@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+*.log
+
+# Secrets (also ignored in backend/.gitignore — belt and braces)
+.env
+**/.env
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Local state
+backend/checkpoints.sqlite
+
+# Node / build
+**/node_modules/
+**/dist/
