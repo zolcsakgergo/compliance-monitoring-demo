@@ -63,20 +63,22 @@ def _client():
     return wrap_openai(OpenAI(base_url=LOCAL_BASE_URL, api_key=LOCAL_API_KEY))
 
 
-def complete(messages, tools=None, model: str | None = None):
+def complete(messages, tools=None, model: str | None = None, **extra):
     """Send a (blocking) chat completion request to the configured backend.
 
     Args:
         messages: list of {"role", "content"} dicts (OpenAI chat format).
         tools: optional list of tool definitions for function calling.
         model: model id to use; defaults to LOCAL_MODEL.
+        extra: passed through to the completion call (e.g. temperature,
+            response_format={"type": "json_object"} for Ollama's JSON mode).
 
     Returns:
         The first choice's message object from the completion response.
     """
     client = _client()
 
-    kwargs = {"model": _resolve(model), "messages": messages}
+    kwargs = {"model": _resolve(model), "messages": messages, **extra}
     if tools:
         kwargs["tools"] = tools
 

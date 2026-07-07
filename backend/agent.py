@@ -45,6 +45,10 @@ How to judge:
 - REASON about whether each rule was actually satisfied or violated. Do NOT
   keyword-match. A risky-sounding phrase inside a fully compliant explanation is
   NOT a violation; judge intent and context.
+- A finding ALWAYS means the rule was VIOLATED. Never include a rule the agent
+  complied with: if your evidence shows the agent doing the right thing (giving
+  the recording notice, verifying identity, disclosing risk), that rule gets NO
+  finding. An empty findings list is the correct answer for a compliant call.
 - Only report a rule as violated when you have genuine evidence. Precision
   matters more than recall here: a false alarm wastes a supervisor's time and
   erodes trust. When unsure, lower your confidence rather than inventing a finding.

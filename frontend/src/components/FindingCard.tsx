@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Finding } from "../types";
 import { ruleTitle } from "../rules";
 import { severityVars } from "../severity";
@@ -9,12 +10,14 @@ interface Props {
   index: number;
   active: boolean;
   onSelect: () => void;
+  dimmed?: boolean; // e.g. a live finding the supervisor dismissed
+  footer?: ReactNode; // extra content (live supervisor actions)
 }
 
-export function FindingCard({ finding, index, active, onSelect }: Props) {
+export function FindingCard({ finding, index, active, onSelect, dimmed, footer }: Props) {
   return (
     <div
-      className={`fcard${active ? " fcard--active" : ""}`}
+      className={`fcard${active ? " fcard--active" : ""}${dimmed ? " fcard--dimmed" : ""}`}
       style={{ ...severityVars(finding.severity), animationDelay: `${index * 45}ms` }}
       onClick={onSelect}
     >
@@ -30,6 +33,11 @@ export function FindingCard({ finding, index, active, onSelect }: Props) {
       </blockquote>
       <p className="fcard__explanation">{finding.explanation}</p>
       <ConfidenceBar value={finding.confidence} />
+      {footer && (
+        <div className="fcard__footer" onClick={(e) => e.stopPropagation()}>
+          {footer}
+        </div>
+      )}
     </div>
   );
 }

@@ -274,6 +274,127 @@
   color: var(--accent);
 }
 
+/* ── Ruleset row (default vs uploaded-PDF rules) ───────────── */
+.ruleset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ruleset__chip {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 450;
+  padding: 5px 11px;
+  border-radius: 980px;
+}
+.ruleset__chip--custom {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ruleset__error {
+  font-size: 12px;
+  color: var(--sev-critical-fg);
+}
+.btn--small {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* ── Live monitor ──────────────────────────────────────────── */
+.mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  background: var(--panel-2);
+  padding: 2px;
+}
+.mode-toggle__opt {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 980px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 130ms ease;
+}
+.mode-toggle__opt--on {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sev-critical-fg);
+}
+.live-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sev-critical-fg);
+  animation: livepulse 1.4s ease-in-out infinite;
+}
+@keyframes livepulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.fcard__footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  cursor: default;
+}
+.fcard--dimmed {
+  opacity: 0.55;
+}
+.live-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.live-dismissed {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+.whisper {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+.whisper__label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.whisper__text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 /* ── Buttons ───────────────────────────────────────────────── */
 .btn {
   height: 36px;
@@ -330,6 +451,10 @@
 .spinner--dark {
   border: 2px solid var(--sev-critical-border);
   border-top-color: var(--sev-critical-fg);
+}
+.spinner--muted {
+  border: 2px solid var(--border);
+  border-top-color: var(--text-muted);
 }
 @keyframes spin {
   to {

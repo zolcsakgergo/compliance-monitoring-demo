@@ -16,7 +16,8 @@ A semantic retriever wouldn't fully fix this either; it's a real property of
 absence-based rules, worth calling out.
 """
 
-from schema import Rule, load_rules
+from rules_store import active_rules
+from schema import Rule
 
 # Topic cues per rule: if any cue appears in the transcript, the rule's subject
 # came up and it's worth reviewing. Substring match against lowercased text, so
@@ -72,7 +73,7 @@ def retrieve_relevant_rules(
     Swap-in point for a vector store later: same signature, smarter selection.
     """
     if rules is None:
-        rules = load_rules()
+        rules = active_rules()
 
     text = transcript.lower()
     selected: list[Rule] = []
@@ -80,8 +81,13 @@ def retrieve_relevant_rules(
         if rule.id in ALWAYS_RELEVANT:
             selected.append(rule)
             continue
-        cues = RULE_KEYWORDS.get(rule.id, [])
-        if any(cue in text for cue in cues):
+        cues = RULE_KEYWORDS.get(rule.id)
+        if cues is None:
+            # No keyword cues for this rule (e.g. it came from an uploaded PDF):
+            # we can't tell whether it applies, so always review it rather than
+            # silently dropping it.
+            selected.append(rule)
+        elif any(cue in text for cue in cues):
             selected.append(rule)
 
     # Safety fallback: if somehow nothing matched, review against the full set

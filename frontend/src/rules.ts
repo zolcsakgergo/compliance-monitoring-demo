@@ -1,6 +1,8 @@
 import type { Severity } from "./types";
 
-// Human-readable titles for rule ids the backend returns. Mirrors rules.json.
+// Fallback titles for the shipped default ruleset, used until GET /rules has
+// answered (or if it fails). Once the active ruleset is fetched, App calls
+// setRuleTitles and these are superseded.
 export const RULE_TITLES: Record<string, string> = {
   "REC-CONSENT": "Recording consent",
   "ID-VERIFY": "Identity verification",
@@ -14,8 +16,16 @@ export const RULE_TITLES: Record<string, string> = {
   "ADVICE-BOUNDARY": "Advice vs information",
 };
 
+// Titles from the active ruleset (default or uploaded), set by App after
+// fetching GET /rules. Uploaded rulesets have ids the static map can't know.
+let activeTitles: Record<string, string> | null = null;
+
+export function setRuleTitles(rules: { id: string; title: string }[]): void {
+  activeTitles = Object.fromEntries(rules.map((r) => [r.id, r.title]));
+}
+
 export function ruleTitle(id: string): string {
-  return RULE_TITLES[id] ?? id;
+  return activeTitles?.[id] ?? RULE_TITLES[id] ?? id;
 }
 
 // Ordering for "highest severity" comparisons.

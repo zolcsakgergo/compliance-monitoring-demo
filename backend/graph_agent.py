@@ -49,19 +49,23 @@ from agent import (
 )
 from providers import complete
 from retrieval import retrieve_relevant_rules
-from schema import Finding, ReviewResult, load_rules
+from rules_store import active_rules
+from schema import Finding, ReviewResult
 
 # Cap on model calls (plan/act cycles), mirroring agent.py's loop bound. Covers
 # tool round-trips AND retries; the last allowed call is forced tool-free so the
 # graph always terminates with a final answer attempt.
 MAX_STEPS = 6
 
-# Full rule detail, indexed by id, for the lookup_rule_detail tool.
-_RULE_DETAIL = {
-    r.id: f"{r.title} (severity: {r.severity})\n{r.description}\n"
-    f"What to look for: {r.what_to_look_for}"
-    for r in load_rules()
-}
+
+def _rule_detail() -> dict[str, str]:
+    """Full rule detail, indexed by id, for the lookup_rule_detail tool. Built
+    per call (not at import) so an uploaded ruleset takes effect immediately."""
+    return {
+        r.id: f"{r.title} (severity: {r.severity})\n{r.description}\n"
+        f"What to look for: {r.what_to_look_for}"
+        for r in active_rules()
+    }
 
 
 # --- The typed graph State ------------------------------------------------
@@ -113,7 +117,7 @@ TOOLS = [
 
 def lookup_rule_detail(rule_id: str) -> str:
     """Tool body: return a rule's full criteria, or an error string."""
-    return _RULE_DETAIL.get(rule_id, f"No rule with id {rule_id!r}.")
+    return _rule_detail().get(rule_id, f"No rule with id {rule_id!r}.")
 
 
 # --- Nodes ----------------------------------------------------------------

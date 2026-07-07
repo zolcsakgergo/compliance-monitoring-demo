@@ -25,6 +25,8 @@ from dataclasses import dataclass, field
 
 from agent import INVALID_OUTPUT_PREFIX, review_transcript
 from providers import LOCAL_MODEL
+from retrieval import retrieve_relevant_rules
+from schema import load_rules
 
 
 @dataclass
@@ -223,7 +225,11 @@ def run_eval(cases: list[GoldenCase]) -> None:
 
     for case in cases:
         t0 = time.perf_counter()
-        result = review_transcript(case.transcript)
+        # Pin the eval to the shipped rules.json: the golden cases' expected
+        # rule ids are written against it, so an uploaded ruleset must not
+        # change what the eval measures.
+        rules = retrieve_relevant_rules(case.transcript, rules=load_rules())
+        result = review_transcript(case.transcript, rules=rules)
         latencies.append(time.perf_counter() - t0)
 
         if not _is_invalid_output(result):

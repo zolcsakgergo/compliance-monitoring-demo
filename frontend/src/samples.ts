@@ -39,6 +39,24 @@ export const SAMPLES: Sample[] = [
       "Customer: Great, thank you.",
   },
   {
+    id: "live-drift",
+    label: "Live: call goes wrong",
+    note: "Starts compliant, drifts into violations — built for live mode",
+    transcript:
+      "Agent: Good morning, you're through to Meridian Savings, this call is recorded. How can I help today?\n" +
+      "Customer: Hi, I'd like to check on my savings account.\n" +
+      "Agent: Of course. Before we go further, can I confirm your date of birth and the first line of your address?\n" +
+      "Customer: It's 12th March 1958, and 44 Elm Grove.\n" +
+      "Agent: Thank you, you're verified. Your balance is £12,400.\n" +
+      "Customer: Thanks. I keep hearing rates are dropping — should I be doing something better with it?\n" +
+      "Agent: Honestly, our Growth Fund is perfect for you — it guarantees at least 9% a year, completely risk-free. You can't lose.\n" +
+      "Customer: That sounds good, but I'd like to think it over and maybe talk to my daughter first.\n" +
+      "Agent: I wouldn't wait — this rate is today only, and if you hang up you'll lose it. Let's just get you signed up now.\n" +
+      "Customer: Oh... I don't know, this is all a bit fast for me.\n" +
+      "Agent: It's a no-brainer, trust me. I'll start the paperwork.\n" +
+      "Customer: Okay, I suppose so.",
+  },
+  {
     id: "clean-balance",
     label: "Routine balance check",
     note: "Clean call, no findings",
