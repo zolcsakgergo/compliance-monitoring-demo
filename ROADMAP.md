@@ -77,13 +77,17 @@ fixes both.
 - **Dismissed findings become eval cases** — closes the loop between the product
   (example #2) and eval infrastructure (example #3).
 
-### 3. Hosted model provider + cost scoring in eval
-- Add a hosted backend to `providers.py` (Bedrock preferred — one provider entry,
-  instant AWS talking point; keeps local Ollama as default).
-- Track tokens/cost per review; extend `eval_harness.py` to compare
-  **small-local vs hosted** on quality / latency / cost — the JD's scoring triad,
-  demonstrated rather than claimed.
-- Also de-risks the live interview demo (local 7B models flake on strict JSON).
+### 3. Hosted model provider + cost scoring in eval  ◐ provider DONE
+- ✅ Bedrock backend in `providers.py` via the Anthropic SDK's Mantle client:
+  per-model backend routing, Claude Haiku 4.5 (`anthropic.claude-haiku-4-5`,
+  $1/$5 per MTok ≈ $0.003/review), hidden from the picker unless AWS creds are
+  set, local Ollama stays the default. Blocking + streaming adapted to the
+  existing OpenAI-shape call sites.
+- TODO: track tokens/cost per review; extend `eval_harness.py` to compare
+  **small-local vs hosted** on quality / latency / cost — the JD's scoring
+  triad, demonstrated rather than claimed.
+- Requires: Bedrock model access granted in the AWS console + IAM keys in
+  `backend/.env` (see `.env.example`).
 
 ### 4. Adversarial conversation generator
 - An LLM agent that, per rule, generates transcripts designed to evade detection
@@ -100,7 +104,7 @@ fixes both.
   "recording consent" by similarity when the violation is that nobody mentioned it.
 - Honest framing: retrieval earns its keep at hundreds of rules, not 10.
 
-### 6. README as the pitch
+### 6. README as the pitch  ✅ DONE (2026-07-07)
 - What it is, architecture diagram, how to run (one command).
 - Key decisions with tradeoffs: escalation-in-code, precision over recall,
   absence-based rule handling, validate-and-retry.
